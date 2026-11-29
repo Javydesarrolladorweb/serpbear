@@ -1,5 +1,5 @@
 /**
- * Sorrt Keyword Ideas by user's given input.
+ * Sort Keyword Ideas by user's given input.
  * @param {IdeaKeyword[]} theKeywords - The Keywords to sort.
  * @param {string} sortBy - The sort method.
  * @returns {IdeaKeyword[]}
@@ -9,16 +9,16 @@ export const IdeasSortKeywords = (theKeywords:IdeaKeyword[], sortBy:string) : Id
    let sortedItems = [];
    switch (sortBy) {
       case 'vol_asc':
-            sortedItems = theKeywords.sort((a: IdeaKeyword, b: IdeaKeyword) => (a.avgMonthlySearches > b.avgMonthlySearches ? 1 : -1));
+            sortedItems = [...theKeywords].sort((a, b) => a.avgMonthlySearches - b.avgMonthlySearches);
             break;
       case 'vol_desc':
-            sortedItems = theKeywords.sort((a: IdeaKeyword, b: IdeaKeyword) => (b.avgMonthlySearches > a.avgMonthlySearches ? 1 : -1));
+            sortedItems = [...theKeywords].sort((a, b) => b.avgMonthlySearches - a.avgMonthlySearches);
             break;
       case 'competition_asc':
-            sortedItems = theKeywords.sort((a: IdeaKeyword, b: IdeaKeyword) => (b.competitionIndex > a.competitionIndex ? 1 : -1));
+            sortedItems = [...theKeywords].sort((a, b) => b.competitionIndex - a.competitionIndex);
             break;
       case 'competition_desc':
-            sortedItems = theKeywords.sort((a: IdeaKeyword, b: IdeaKeyword) => (a.competitionIndex > b.competitionIndex ? 1 : -1));
+            sortedItems = [...theKeywords].sort((a, b) => a.competitionIndex - b.competitionIndex);
             break;
       default:
             return theKeywords;
